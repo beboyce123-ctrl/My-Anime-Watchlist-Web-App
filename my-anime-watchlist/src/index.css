@@ -10,9 +10,14 @@ body {
     padding: 10px;
     text-align: left;
     background: lightskyblue;
-    position: relative;
+    position: fixed;
     filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.5));
     margin: 10px;
+    scroll-margin-top: 10px;
+    border-radius: 20px;
+    top: 0;
+    z-index: 1000;
+    width: max-content;
 }
 
 .link{

@@ -1,22 +1,28 @@
 import React from 'react';
-import {Link, Route, Routes} from "react-router";
-import Home from "./pages/Home.jsx";
-import Watchlist from "./pages/Watchlist.jsx";
 import "./index.css"
+import {Link, Route, Routes} from "react-router";
+import {useWatchlist} from "./hooks/useWatchlist.js";
+import Browse from "./components/Browse.jsx";
+import Search from "./components/Search.jsx";
+import Watchlist from "./components/Watchlist.jsx";
 
 const App = () => {
+    const watchlistApi = useWatchlist();
+
     return (
         <main>
             <header className={"nav-bar"}>
                 <nav>
-                    <Link to="/" className={"link"}>Home</Link>
-                    <Link to="/watchlist" className={"link"}>Watchlist</Link>
+                    <Link className={"link"} to="/" end>Browse</Link>
+                    <Link className={"link"} to="/search">Search</Link>
+                    <Link className={"link"} to="/watchlist">Watchlist ({watchlistApi.watchlist.length})</Link>
                 </nav>
             </header>
 
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/watchlist" element={<Watchlist />} />
+                <Route path="/" element={<Browse watchlistApi={watchlistApi} />} />
+                <Route path="/search" element={<Search watchlistApi={watchlistApi} />} />
+                <Route path="/watchlist" element={<Watchlist watchlistApi={watchlistApi} />} />
             </Routes>
         </main>
     );
