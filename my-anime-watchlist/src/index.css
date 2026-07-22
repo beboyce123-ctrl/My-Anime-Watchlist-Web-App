@@ -21,7 +21,13 @@ body {
 }
 
 .link{
-    padding: 20px;
+    padding: 1px 10px 1px 10px;
     font: bold 18px/1.5 "DM Sans", sans-serif;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.link:hover{
+    transform: scale(1.05);
 }
 

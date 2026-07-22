@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getTopAnime } from "../api/anilist.js";
 import AnimeCard from "./AnimeCard.jsx";
+import "./component.css"
 
 function Browse({ watchlistApi, onSelect }) {
     const [media, setMedia] = useState([]);
@@ -16,6 +17,8 @@ function Browse({ watchlistApi, onSelect }) {
 
     return (
         <div>
+
+            <h1 className={"welcome"}>Welcome to My Anime Watchlist!</h1>
             <div className="grid">
                 {media.map((anime) => (
                     <AnimeCard
@@ -28,8 +31,8 @@ function Browse({ watchlistApi, onSelect }) {
                     />
                 ))}
             </div>
-            <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>Prev</button>
-            <button disabled={!hasNext} onClick={() => setPage((p) => p + 1)}>Next</button>
+            <button className={"page-buttons"} disabled={page === 1} onClick={() => setPage((p) => p - 1)}><img src={"left-arrow.svg"} alt={"Prev"} title={page-1}/></button>
+            <button className={"page-buttons"} disabled={!hasNext} onClick={() => setPage((p) => p + 1)}><img src={"right-arrow.svg"} alt={"Next"} title={page}/></button>
         </div>
     );
 }

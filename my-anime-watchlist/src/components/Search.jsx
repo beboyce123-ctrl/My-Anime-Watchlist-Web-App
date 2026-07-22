@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import { searchAnime } from "../api/anilist";
 import AnimeCard from "./AnimeCard.jsx";
+import Spinner from "./Spinner.jsx";
 
 function Search({ watchlistApi, onSelect }) {
     const [query, setQuery] = useState("");
@@ -22,12 +23,13 @@ function Search({ watchlistApi, onSelect }) {
     return (
         <div>
             <form onSubmit={handleSearch} className="search-container">
+                <img src={"search.svg"} alt="search" />
                 <input className={"search-input"}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search anime..."
                 />
-                {loading && <p>Searching...</p>}
+                {loading && <Spinner />}
             </form>
             <div className="search-grid">
                 {results.map((anime) => (

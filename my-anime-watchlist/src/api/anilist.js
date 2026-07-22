@@ -31,6 +31,31 @@ export async function getTopAnime(page = 1, perPage = 18) {
     return data.Page;
 }
 
+export async function getReleasingAnime(page = 1, perPage = 18) {
+    const query = `
+    query ($page: Int, $perPage: Int) {
+      Page(page: $page, perPage: $perPage) {
+        pageInfo { hasNextPage }
+        media(sort: POPULARITY_DESC, type: ANIME, status: RELEASING) {
+          id
+          title { romaji english }
+          coverImage { large }
+          averageScore
+          genres
+          status
+          nextAiringEpisode {
+            episode
+            airingAt
+            timeUntilAiring
+          }
+        }
+      }
+    }
+  `;
+    const data = await anilistFetch(query, { page, perPage });
+    return data.Page;
+}
+
 export async function searchAnime(search, page = 1, perpage = 12) {
     const query = `
     query ($search: String, $page: Int) {

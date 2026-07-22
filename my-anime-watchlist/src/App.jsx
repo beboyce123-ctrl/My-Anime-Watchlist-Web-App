@@ -5,6 +5,7 @@ import {useWatchlist} from "./hooks/useWatchlist.js";
 import Browse from "./components/Browse.jsx";
 import Search from "./components/Search.jsx";
 import Watchlist from "./components/Watchlist.jsx";
+import NewReleases from "./components/NewReleases.jsx";
 
 const App = () => {
     const watchlistApi = useWatchlist();
@@ -15,6 +16,7 @@ const App = () => {
                 <nav>
                     <Link className={"link"} to="/" end>Browse</Link>
                     <Link className={"link"} to="/search">Search</Link>
+                    <Link className={"link"} to="/releases">New Releases</Link>
                     <Link className={"link"} to="/watchlist">Watchlist ({watchlistApi.watchlist.length})</Link>
                 </nav>
             </header>
@@ -22,6 +24,7 @@ const App = () => {
             <Routes>
                 <Route path="/" element={<Browse watchlistApi={watchlistApi} />} />
                 <Route path="/search" element={<Search watchlistApi={watchlistApi} />} />
+                <Route path="/releases" element={<NewReleases watchlistApi={watchlistApi} />} />
                 <Route path="/watchlist" element={<Watchlist watchlistApi={watchlistApi} />} />
             </Routes>
         </main>
