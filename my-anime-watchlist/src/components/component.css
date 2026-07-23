@@ -52,6 +52,7 @@
 
 .anime-card:hover {
     transform: scale(1.05);
+    filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, .75));
 }
 
 .anime-card-content{
