@@ -1,8 +1,11 @@
-import { useState, useEffect, useCallback } from "react";
+import {createContext, useCallback, useContext, useEffect, useState} from "react";
+
+const WatchlistContext = createContext(null);
 
 const STORAGE_KEY = "anime-watchlist";
 
-export function useWatchlist() {
+export function WatchlistProvider({ children }) {
+
     const [watchlist, setWatchlist] = useState(() => {
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
@@ -36,5 +39,16 @@ export function useWatchlist() {
         [watchlist]
     );
 
-    return { watchlist, addToWatchlist, updateWatchStatus, removeFromWatchlist, isInWatchlist };
+    return (
+        <WatchlistContext.Provider value={{ watchlist, addToWatchlist, updateWatchStatus, removeFromWatchlist, isInWatchlist }}>
+            {children}
+        </WatchlistContext.Provider>
+    );
 }
+
+export function useWatchlist() {
+    const ctx = useContext(WatchlistContext);
+    if (!ctx) throw new Error("useWatchlist must be used within WatchlistProvider");
+    return ctx;
+}
+

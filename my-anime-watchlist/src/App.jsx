@@ -1,7 +1,7 @@
 import React from 'react';
 import "./index.css"
 import {Link, Route, Routes} from "react-router";
-import {useWatchlist} from "./hooks/useWatchlist.js";
+import {useWatchlist} from "./hooks/useWatchlist.jsx";
 import Browse from "./components/Browse.jsx";
 import Search from "./components/Search.jsx";
 import Watchlist from "./components/Watchlist.jsx";
