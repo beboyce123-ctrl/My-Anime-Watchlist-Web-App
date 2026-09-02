@@ -124,20 +124,18 @@
     padding: 0 6px 0 16px;
     transition: all 0.3s ease;
     filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.5));
-    margin: 10px 0 0 10px;
+    margin: .6% 10% 10% 30%;
     top: 0;
-    left: 26%;
     z-index: 1000;
     position: fixed;
 }
 
 .watchlist-controls{
     position: fixed;
-    margin: 10px;
+    margin: .6% .6% 10% 58%;
     font-family: 'DM Sans', sans-serif;
     z-index: 1000;
     top: 0;
-    left: 50%;
 }
 
 .watchlist-controls select{

@@ -12,7 +12,7 @@ body {
     background: lightskyblue;
     position: fixed;
     filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.5));
-    margin: 10px;
+    margin: .6%;
     scroll-margin-top: 10px;
     border-radius: 20px;
     top: 0;
