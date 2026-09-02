@@ -7,7 +7,7 @@ import {WatchlistProvider} from "./hooks/useWatchlist.jsx";
 const root = document.getElementById("root");
 
 ReactDOM.createRoot(root).render(
-  <BrowserRouter>
+  <BrowserRouter basename={"/My-Anime-Watchlist-Web-App/"}>
       <WatchlistProvider>
           <App />
       </WatchlistProvider>
