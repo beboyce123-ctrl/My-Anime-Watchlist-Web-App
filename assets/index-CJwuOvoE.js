@@ -10,7 +10,7 @@ Error generating stack: `+e.message+`
     query ($page: Int, $perPage: Int) {
       Page(page: $page, perPage: $perPage) {
         pageInfo { hasNextPage }
-        media(sort: POPULARITY_DESC, type: ANIME) {
+        media(sort: POPULARITY_DESC, type: ANIME, isAdult: false, genre_not_in: ["Ecchi"]) {
           id
           title { romaji english }
           coverImage { large }
@@ -24,7 +24,7 @@ Error generating stack: `+e.message+`
     query ($page: Int, $perPage: Int) {
       Page(page: $page, perPage: $perPage) {
         pageInfo { hasNextPage }
-        media(sort: POPULARITY_DESC, type: ANIME, status: RELEASING) {
+        media(sort: POPULARITY_DESC, type: ANIME, status: RELEASING, isAdult: false, genre_not_in: ["Ecchi"]) {
           id
           title { romaji english }
           coverImage { large }
@@ -43,7 +43,7 @@ Error generating stack: `+e.message+`
     query ($search: String, $page: Int) {
       Page(page: $page, perPage: 12) {
         pageInfo { hasNextPage }
-        media(search: $search, type: ANIME) {
+        media(search: $search, type: ANIME, isAdult: false, genre_not_in: ["Ecchi"]) {
           id
           title { romaji english }
           coverImage { large }
