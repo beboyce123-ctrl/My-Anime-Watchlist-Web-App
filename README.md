@@ -1,5 +1,5 @@
 # My Anime Watchlist!
-- Find your next favorite show and keep track of everything you're watching. My Anime Watchlist uses AniList API data to help you discover popular series, follow what's airing and organize your list in one place.
+- Find your next favorite show and keep track of everything you're watching. My Anime Watchlist uses AniList data to help you discover popular series, follow what's airing and organize your list in one place.
 
 ## Browse!
 - Explore anime ranked by popularity. Each card shows the poster, title, airing status and average score, so you can compare shows at a glance and add one to your watchlist with a click.
