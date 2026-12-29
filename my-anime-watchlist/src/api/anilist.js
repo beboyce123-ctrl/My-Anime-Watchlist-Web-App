@@ -16,7 +16,7 @@ export async function getTopAnime(page = 1, perPage = 18) {
     query ($page: Int, $perPage: Int) {
       Page(page: $page, perPage: $perPage) {
         pageInfo { hasNextPage }
-        media(sort: POPULARITY_DESC, type: ANIME) {
+        media(sort: POPULARITY_DESC, type: ANIME, isAdult: false, genre_not_in: ["Ecchi"]) {
           id
           title { romaji english }
           coverImage { large }
@@ -36,7 +36,7 @@ export async function getReleasingAnime(page = 1, perPage = 18) {
     query ($page: Int, $perPage: Int) {
       Page(page: $page, perPage: $perPage) {
         pageInfo { hasNextPage }
-        media(sort: POPULARITY_DESC, type: ANIME, status: RELEASING) {
+        media(sort: POPULARITY_DESC, type: ANIME, status: RELEASING, isAdult: false, genre_not_in: ["Ecchi"]) {
           id
           title { romaji english }
           coverImage { large }
@@ -61,7 +61,7 @@ export async function searchAnime(search, page = 1, perpage = 12) {
     query ($search: String, $page: Int) {
       Page(page: $page, perPage: 12) {
         pageInfo { hasNextPage }
-        media(search: $search, type: ANIME) {
+        media(search: $search, type: ANIME, isAdult: false, genre_not_in: ["Ecchi"]) {
           id
           title { romaji english }
           coverImage { large }
@@ -78,7 +78,7 @@ export async function searchAnime(search, page = 1, perpage = 12) {
 export async function getAnimeById(id) {
     const query = `
     query ($id: Int) {
-      Media(id: $id, type: ANIME) {
+      Media(id: $id, type: ANIME, isAdult: false, genre_not_in: ["Ecchi"]) {
         id
         title { romaji english }
         coverImage { large }
