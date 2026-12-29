@@ -1,17 +1,25 @@
-@import "tailwindcss";
+:root {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #0d0d0f;
+    --accent: lightskyblue;
+    --text: #f2f6f9;
+    --muted: #8a96a0;
+}
 
 body {
     font-family: "DM Sans", serif;
     font-optical-sizing: auto;
-    background: #ffffff;
+    background: var(--bg);
+    color: var(--text);
 }
 
 .nav-bar{
     padding: 10px;
     text-align: left;
-    background: lightskyblue;
+    background: var(--surface);
+    border: 1px solid var(--accent);
     position: fixed;
-    filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.5));
     margin: .6%;
     scroll-margin-top: 10px;
     border-radius: 20px;
@@ -24,10 +32,10 @@ body {
     padding: 1px 10px 1px 10px;
     font: bold 18px/1.5 "DM Sans", sans-serif;
     display: inline-block;
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .link:hover{
+    color: var(--accent);
     transform: scale(1.05);
 }
-
